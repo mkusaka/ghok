@@ -8,6 +8,11 @@ release notes. Mark changes that require users to update config, hooks or script
 
 ## [Unreleased]
 
+### Added
+
+- JSONL logs record `invocation.parents`, the best-effort calling process chain
+  (`pid`, `name`, executable `path`), so you can tell which tool or agent ran gh.
+
 ## [v0.0.31] - 2026-11-26
 
 ### Changed

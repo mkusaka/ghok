@@ -45,6 +45,10 @@ shim-valued `GHOK_REAL_GH` / `runtime.realGh`; recursion depth and nested-token
 checks, policy, hooks, logging, status and signals are identical to the shim.
 It is **not a policy bypass** and does not require installing a shim on PATH.
 Hooks and JSONL logs record `invocation.via: "exec"` or `"shim"`.
+JSONL logs also record `invocation.parents`: the calling process chain
+(`pid`, `name`, executable `path`; parent first, up to pid 1). It is best
+effort and unauthenticated (PIDs can be reused mid-walk); argv and environment
+of parents are never read.
 All arguments following `exec` are handed to gh verbatim; `--` is optional,
 and bare `ghok exec` runs gh with no arguments. On a terminal, wrapped
 `gh --version` / `gh version` adds a ghok version/path line after gh's output;

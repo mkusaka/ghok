@@ -7,6 +7,7 @@ import (
 	"time"
 
 	"github.com/mkusaka/ghok/internal/model"
+	"github.com/mkusaka/ghok/internal/process"
 	"github.com/mkusaka/ghok/internal/protocol"
 	"github.com/mkusaka/ghok/internal/redact"
 )
@@ -22,6 +23,8 @@ type Record struct {
 	Argv         []string  `json:"argv"`
 	Invocation   struct {
 		Via string `json:"via"`
+		// Parents is the best-effort, unauthenticated process ancestry (parent first).
+		Parents []process.Ancestor `json:"parents,omitempty"`
 	} `json:"invocation"`
 	Alias          string                `json:"alias,omitempty"`
 	Classification model.Classification  `json:"classification"`
@@ -81,6 +84,13 @@ func redactRecordCopy(r *redact.Redactor, record Record) Record {
 	record.InvocationID = r.String(record.InvocationID)
 	record.Mode = r.String(record.Mode)
 	record.Argv = minimizeArgv(r, record.Argv)
+	if record.Invocation.Parents != nil {
+		parents := make([]process.Ancestor, len(record.Invocation.Parents))
+		for i, parent := range record.Invocation.Parents {
+			parents[i] = process.Ancestor{PID: parent.PID, Name: r.String(parent.Name), Path: r.String(parent.Path)}
+		}
+		record.Invocation.Parents = parents
+	}
 	if record.Transformed != nil {
 		transformed := *record.Transformed
 		transformed.Argv = minimizeArgv(r, transformed.Argv)

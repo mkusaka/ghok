@@ -147,6 +147,7 @@ func wrapper(args []string, argv0, via string) int {
 	}
 	if cfg.Logging.Enabled == nil || *cfg.Logging.Enabled {
 		logger, logOpenErr = logging.OpenWithRedactor(cfg.Logging.Path, cfg.Logging.Level, redactor)
+		record.Invocation.Parents = process.Ancestors()
 	}
 	logRecord := func() {
 		debug(logOpenErr)
