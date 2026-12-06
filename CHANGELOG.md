@@ -8,6 +8,11 @@ release notes. Mark changes that require users to update config, hooks or script
 
 ## [Unreleased]
 
+### Fixed
+
+- v0.0.32 release was blocked by a lint failure in the new process ancestry code;
+  this release ships `invocation.parents`.
+
 ## [v0.0.32] - 2026-12-06
 
 ### Added

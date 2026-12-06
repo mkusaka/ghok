@@ -20,7 +20,7 @@ func procInfo(pid int) (ppid int, name, path string, ok bool) {
 	}
 	// PROC_PIDPATHINFO=11 (what proc_pidpath wraps); MAXSIZE is 4*MAXPATHLEN.
 	var buf [4096]byte
-	darwinLibcCall6(pidinfoAddress(), uintptr(pid), 11, 0, uintptr(unsafe.Pointer(&buf)), uintptr(len(buf)), 0)
+	_, _, _ = darwinLibcCall6(pidinfoAddress(), uintptr(pid), 11, 0, uintptr(unsafe.Pointer(&buf)), uintptr(len(buf)), 0)
 	if i := bytes.IndexByte(buf[:], 0); i > 0 {
 		path = string(buf[:i])
 	}
