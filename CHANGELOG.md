@@ -8,6 +8,8 @@ release notes. Mark changes that require users to update config, hooks or script
 
 ## [Unreleased]
 
+## [v0.0.34] - 2026-12-11
+
 ### Changed
 
 - Upstream snapshots refreshed: gh v2.107.0 (new `pr review --attach` and
@@ -406,7 +408,8 @@ release notes. Mark changes that require users to update config, hooks or script
 
 - First release: transparent `gh` wrapper with pre/post hooks, policy (observe/enforce), L1/L2/L3 normalization, JSON hook protocol, management CLI (`shim`, `doctor`, `explain`, `normalize`, `hooks`, `config`), JSONL logging with redaction, Homebrew tap.
 
-[Unreleased]: https://github.com/mkusaka/ghok/compare/v0.0.33...HEAD
+[Unreleased]: https://github.com/mkusaka/ghok/compare/v0.0.34...HEAD
+[v0.0.34]: https://github.com/mkusaka/ghok/compare/v0.0.33...v0.0.34
 [v0.0.33]: https://github.com/mkusaka/ghok/compare/v0.0.32...v0.0.33
 [v0.0.32]: https://github.com/mkusaka/ghok/compare/v0.0.31...v0.0.32
 [v0.0.31]: https://github.com/mkusaka/ghok/compare/v0.0.30...v0.0.31
