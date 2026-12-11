@@ -1,0 +1,8 @@
+# Go module checksums (go.sum "h1:" hashes) are public and trip generic-api-key.
+[extend]
+useDefault = true
+
+[[allowlists]]
+description = "go.sum module checksums"
+regexTarget = "line"
+regexes = ['''\sh1:[A-Za-z0-9+/]{43}=(/go\.mod)?\s*$''']

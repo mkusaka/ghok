@@ -10,7 +10,7 @@ import (
 	"github.com/mkusaka/ghok/internal/normalize/actions"
 )
 
-//go:generate go run ./gen -ref 869757e24bdc58c7170ae45b2f8910823d8e371f -date 2026-11-26
+//go:generate go run ./gen -ref ef7a4495e5650afb5bfd75fa2c07dd4621530cba -date 2026-12-11
 
 type pathParameter struct {
 	name, types string

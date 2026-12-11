@@ -25,7 +25,7 @@ Queries emit one read operation, including introspection. Subscriptions are unkn
 
 ## Mutation schema snapshot
 
-`schema_mutations.go` embeds all **285** mutations from the [public GitHub schema](https://docs.github.com/public/fpt/schema.docs.graphql), fetched on **2026-11-27**, pinned by raw-content SHA256 **`a70103efc655a6b81afa69cdbce8b27d90d8202270b19ea54130e95c650047b7`**. It contains 1,194 input fields and 361 scalar ID candidates. Each mutation records its input type, all field type signatures (named/list/non-null), candidate ID names and name-inferred object kinds, primary ID, description first line and deprecation. Empty kind means unknown; `subjectId` does not identify one concrete kind. Bare `id` joins scalar `ID`/`ID!` fields ending in `Id`; list IDs are parameters, not singular targets.
+`schema_mutations.go` embeds all **285** mutations from the [public GitHub schema](https://docs.github.com/public/fpt/schema.docs.graphql), fetched on **2026-12-12**, pinned by raw-content SHA256 **`2d1e72e608b866a977e522db4e6f3d2fe7950af9f4a5def843939757718a1277`**. It contains 1,194 input fields and 361 scalar ID candidates. Each mutation records its input type, all field type signatures (named/list/non-null), candidate ID names and name-inferred object kinds, primary ID, description first line and deprecation. Empty kind means unknown; `subjectId` does not identify one concrete kind. Bare `id` joins scalar `ID`/`ID!` fields ending in `Id`; list IDs are parameters, not singular targets.
 
 Regenerate the current pin from the repository root:
 
@@ -38,8 +38,8 @@ The directive verifies the downloaded content against the pinned SHA before pars
 ```sh
 go run ./internal/normalize/graphql/generate \
   -schema /path/to/schema.graphql \
-  -date 2026-11-27 \
-  -sha256 a70103efc655a6b81afa69cdbce8b27d90d8202270b19ea54130e95c650047b7 \
+  -date 2026-12-12 \
+  -sha256 2d1e72e608b866a977e522db4e6f3d2fe7950af9f4a5def843939757718a1277 \
   -output internal/normalize/graphql/schema_mutations.go
 ```
 

@@ -8,6 +8,14 @@ release notes. Mark changes that require users to update config, hooks or script
 
 ## [Unreleased]
 
+### Changed
+
+- Upstream snapshots refreshed: gh v2.107.0 (new `pr review --attach` and
+  `extension create`/`repo create --hash-algorithm` flags; no new commands),
+  REST OpenAPI `ef7a449` (2026-12-11, 14 new operations: agent automation tags and
+  configuration, secret scanning custom pattern dry runs) and the GraphQL schema of
+  2026-12-12 (no mutation changes). `ghok doctor` baseline is gh 2.107.0.
+
 ## [v0.0.33] - 2026-12-06
 
 ### Fixed

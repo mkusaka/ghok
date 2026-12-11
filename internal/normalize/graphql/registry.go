@@ -8,7 +8,7 @@ import (
 	"github.com/mkusaka/ghok/internal/normalize/actions"
 )
 
-//go:generate go run ./generate -date 2026-11-27 -sha256 a70103efc655a6b81afa69cdbce8b27d90d8202270b19ea54130e95c650047b7 -output schema_mutations.go
+//go:generate go run ./generate -date 2026-12-12 -sha256 2d1e72e608b866a977e522db4e6f3d2fe7950af9f4a5def843939757718a1277 -output schema_mutations.go
 
 // Curated identities override the generated defaults. nodeID is only needed
 // when the curated target differs from the schema's primary ID selection.
