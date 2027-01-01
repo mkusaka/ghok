@@ -8,6 +8,11 @@ release notes. Mark changes that require users to update config, hooks or script
 
 ## [Unreleased]
 
+### Fixed
+
+- Avoid integer overflow when sizing parameter maps during REST and GraphQL
+  request normalization.
+
 ## [v0.0.34] - 2026-12-11
 
 ### Changed
