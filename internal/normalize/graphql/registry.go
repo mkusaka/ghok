@@ -187,7 +187,7 @@ func requireTarget(op *model.Operation, field, value, inputField string) {
 }
 
 func canonicalMergeParameters(op *model.Operation, input map[string]any) {
-	op.Parameters = make(map[string]any, len(input)+3)
+	op.Parameters = make(map[string]any, len(input))
 	for key, value := range input {
 		op.Parameters[key] = value
 	}

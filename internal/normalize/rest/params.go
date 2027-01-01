@@ -73,7 +73,7 @@ func buildParameters(inv model.Invocation, req model.APIRequest, query url.Value
 			body, bodyKnown = decoded, true
 		}
 	}
-	combined := make(map[string]any, len(query)+len(body))
+	combined := make(map[string]any, max(len(query), len(body)))
 	for key, values := range query {
 		if len(values) == 1 {
 			combined[key] = values[0]
